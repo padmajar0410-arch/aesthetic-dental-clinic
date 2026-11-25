@@ -174,23 +174,8 @@ export default function Footer({ onBookClick }) {
         </div>
 
         {/* Bottom Sub-Footer Bar */}
-        <div className="pt-8 relative flex flex-col items-center justify-center text-center gap-3 text-xs font-inter text-ivory/70">
+        <div className="pt-8 relative flex flex-col items-center justify-center text-center gap-2 text-xs font-inter text-ivory/70">
           <p className="text-ivory/80">© 2026 Aesthetic Dental Clinic · All rights reserved.</p>
-
-          {/* MasterMind Web Developers with Logo */}
-          <div className="flex items-center justify-center gap-2">
-            <span className="text-[11px] text-ivory/60">Crafted by</span>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-gold/30 hover:border-gold/60 transition-all shadow-sm">
-              <img
-                src="/images/mastermind-logo.svg"
-                alt="MasterMind Web Developers Logo"
-                className="w-4 h-4 object-contain"
-              />
-              <span className="font-semibold text-gold tracking-wide text-xs">
-                MasterMind Web Developers
-              </span>
-            </div>
-          </div>
 
           {/* Back to top button */}
           <button
