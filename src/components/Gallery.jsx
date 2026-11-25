@@ -98,7 +98,7 @@ export default function Gallery({ onImageClick }) {
         </h2>
 
         <p className="font-inter mx-auto max-w-2xl text-base sm:text-lg text-ivory/80">
-          See how visits are made fun, gentle, and stress-free. Click any photograph to view in high resolution.
+          See how visits are made fun, gentle, and stress-free.
         </p>
 
         {/* View Mode Toggle: 3D Coverflow or All-Photo Grid */}
@@ -242,11 +242,6 @@ export default function Gallery({ onImageClick }) {
           </div>
         </div>
       )}
-
-      {/* Bottom Hint */}
-      <div className="text-center text-xs text-ivory/60 font-inter mt-6">
-        <span>Click any photograph to enlarge in high resolution • Keyboard arrows supported</span>
-      </div>
     </section>
   );
 }
