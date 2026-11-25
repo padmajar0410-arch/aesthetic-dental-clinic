@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, ShieldCheck, Heart, Sparkles, CheckCircle2, ExternalLink } from 'lucide-react';
+import { Award, ShieldCheck, Heart, Sparkles, CheckCircle2 } from 'lucide-react';
 import { clinicInfo, verifiedProfiles, doctorProfile } from '../data/clinicData';
 
 export default function About({ onExploreClick }) {
@@ -108,22 +108,26 @@ export default function About({ onExploreClick }) {
               ))}
             </div>
 
-            {/* Verified On Platforms */}
+            {/* Verified On Platforms — logo only */}
             <div className="pt-4 border-t border-stone-200">
               <span className="block text-xs font-semibold uppercase tracking-wider text-dark-muted mb-3">
                 Verified Doctor Profile On:
               </span>
-              <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 {verifiedProfiles.map((platform, idx) => (
                   <a
                     key={idx}
                     href={platform.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-pure border border-stone-200 hover:border-gold text-xs font-medium text-chocolate hover:text-gold transition-colors shadow-sm"
+                    title={platform.name}
+                    className="block p-2 rounded-xl bg-pure border border-stone-200 hover:border-gold/50 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5"
                   >
-                    <span>{platform.name}</span>
-                    <ExternalLink className="w-3 h-3 text-gold/70" />
+                    <img
+                      src={platform.logo}
+                      alt={platform.name}
+                      className="h-7 w-auto object-contain max-w-[72px]"
+                    />
                   </a>
                 ))}
               </div>

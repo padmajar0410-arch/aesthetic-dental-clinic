@@ -39,8 +39,9 @@ export default function Footer({ onBookClick }) {
               Aesthetic Dental Clinic in Kalamboli, Navi Mumbai, led by Dr. Sunita Taware (15+ years experience). Providing single-sitting RCT, implants, veneers, braces &amp; clear aligners, teeth whitening, wisdom tooth removal, and comprehensive pediatric dentistry.
             </p>
 
+            {/* Verified Directory Listings — logo only */}
             <div className="pt-2">
-              <span className="block text-xs font-semibold uppercase tracking-wider text-gold mb-2">
+              <span className="block text-xs font-semibold uppercase tracking-wider text-gold mb-3">
                 Verified Directory Listings:
               </span>
               <div className="flex flex-wrap gap-2">
@@ -50,9 +51,14 @@ export default function Footer({ onBookClick }) {
                     href={p.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-2.5 py-1 rounded bg-white/10 hover:bg-gold hover:text-chocolate text-xs text-ivory transition-colors"
+                    title={p.name}
+                    className="block p-1.5 rounded-lg bg-white/90 hover:bg-white border border-white/20 hover:border-gold/40 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5"
                   >
-                    {p.name}
+                    <img
+                      src={p.logo}
+                      alt={p.name}
+                      className="h-6 w-auto object-contain max-w-[64px]"
+                    />
                   </a>
                 ))}
               </div>
