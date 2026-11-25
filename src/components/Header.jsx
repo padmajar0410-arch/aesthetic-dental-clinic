@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Phone, MapPin, Clock, Menu, X, Calendar, ChevronRight } from 'lucide-react';
+import { Phone, Menu, X, Calendar, ChevronRight } from 'lucide-react';
 import { clinicInfo } from '../data/clinicData';
 
 export default function Header({ onBookClick }) {
@@ -27,35 +27,6 @@ export default function Header({ onBookClick }) {
 
   return (
     <>
-      {/* Top Luxury Announcement Bar */}
-      <div className="bg-chocolate text-ivory text-xs py-2 px-4 border-b border-gold/20 hidden md:block">
-        <div className="max-w-7xl mx-auto flex justify-between items-center tracking-wide font-inter">
-          <div className="flex items-center space-x-6">
-            <span className="flex items-center text-ivory/90 hover:text-gold transition-colors">
-              <MapPin className="w-3.5 h-3.5 text-gold mr-1.5" />
-              Kalamboli, Navi Mumbai (Near D-Mart Road)
-            </span>
-            <span className="flex items-center text-ivory/90">
-              <Clock className="w-3.5 h-3.5 text-gold mr-1.5" />
-              Mon - Sun: 10:00 AM - 9:30 PM (All 7 Days)
-            </span>
-          </div>
-          <div className="flex items-center space-x-5">
-            <a 
-              href={`tel:${clinicInfo.phoneRaw}`} 
-              className="flex items-center text-gold font-medium hover:text-gold-light transition-colors"
-            >
-              <Phone className="w-3.5 h-3.5 mr-1.5 animate-pulse" />
-              {clinicInfo.phone}
-            </a>
-            <span className="text-gold/40">|</span>
-            <span className="text-gold text-[11px] font-semibold tracking-wider uppercase">
-              15+ Years Clinical Excellence
-            </span>
-          </div>
-        </div>
-      </div>
-
       {/* Main Navigation Bar */}
       <header
         className={`sticky top-0 z-40 transition-all duration-300 ${

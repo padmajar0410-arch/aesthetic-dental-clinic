@@ -32,37 +32,24 @@ export default function WhyChooseUs({ onBookClick }) {
           </p>
         </div>
 
-        {/* 6 Key Strengths Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* 6 Key Strengths Grid — Main Points Only */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {whyChoosePoints.map((point, idx) => {
             const IconComponent = icons[idx % icons.length];
             return (
               <div
                 key={idx}
-                className="group relative bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10 hover:border-gold/40 hover:bg-white/10 transition-all duration-300 flex flex-col justify-between"
+                className="group relative bg-white/5 backdrop-blur-sm rounded-2xl p-7 border border-white/10 hover:border-gold/40 hover:bg-white/10 transition-all duration-300 flex items-center gap-5"
               >
-                <div>
-                  {/* Gold Icon */}
-                  <div className="w-14 h-14 rounded-2xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold mb-6 group-hover:scale-110 transition-transform duration-300">
-                    <IconComponent className="w-7 h-7" />
-                  </div>
-
-                  {/* Feature Title */}
-                  <h3 className="font-playfair text-xl font-bold text-pure mb-3 group-hover:text-gold transition-colors">
-                    {point.title}
-                  </h3>
-
-                  {/* Feature Description */}
-                  <p className="font-inter text-sm text-ivory/75 leading-relaxed">
-                    {point.desc}
-                  </p>
+                {/* Gold Icon */}
+                <div className="w-14 h-14 shrink-0 rounded-2xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold group-hover:scale-110 transition-transform duration-300">
+                  <IconComponent className="w-7 h-7" />
                 </div>
 
-                {/* Subtle indicator */}
-                <div className="mt-6 pt-4 border-t border-white/10 flex items-center gap-2 text-xs text-gold/80 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-                  <span>Clinical Standard</span>
-                </div>
+                {/* Feature Title */}
+                <h3 className="font-playfair text-lg sm:text-xl font-bold text-pure group-hover:text-gold transition-colors leading-snug">
+                  {point.title}
+                </h3>
               </div>
             );
           })}

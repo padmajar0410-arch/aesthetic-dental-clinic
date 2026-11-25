@@ -62,7 +62,7 @@ export default function Treatments({ onSelectTreatmentForBooking }) {
           </p>
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ivory text-chocolate font-semibold text-xs tracking-wider uppercase border border-gold/40 hover:bg-chocolate hover:text-pure transition-all shadow-sm"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-chocolate text-pure font-semibold text-xs tracking-wider uppercase border border-gold/40 hover:bg-coffee transition-all shadow-luxury hover:scale-105"
           >
             <span>Request A Personalized Consultation</span>
             <ArrowRight className="w-3.5 h-3.5 text-gold" />

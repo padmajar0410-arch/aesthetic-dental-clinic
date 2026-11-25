@@ -1,5 +1,5 @@
 import React from 'react';
-import { Calendar, Sparkles, ShieldCheck, Award, HeartPulse, ArrowRight } from 'lucide-react';
+import { Calendar, Sparkles, ShieldCheck, ArrowRight } from 'lucide-react';
 import { clinicInfo, doctorProfile } from '../data/clinicData';
 
 export default function Hero({ onBookClick, onExploreClick }) {
@@ -58,7 +58,7 @@ export default function Hero({ onBookClick, onExploreClick }) {
             </div>
 
             {/* Trust Badges Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-stone-200/80">
+            <div className="grid grid-cols-3 gap-4 pt-6 border-t border-stone-200/80">
               {clinicInfo.stats.map((stat, idx) => (
                 <div key={idx} className="space-y-0.5">
                   <div className="font-playfair font-bold text-2xl sm:text-3xl text-chocolate">
@@ -115,21 +115,6 @@ export default function Hero({ onBookClick, onExploreClick }) {
                       </p>
                     </div>
                   </div>
-                </div>
-              </div>
-
-              {/* Floating Verified Badge */}
-              <div className="absolute -top-4 -right-4 bg-pure py-2.5 px-4 rounded-2xl shadow-luxury border border-gold/40 flex items-center gap-2.5 hidden sm:flex">
-                <div className="w-8 h-8 rounded-full bg-ivory flex items-center justify-center border border-gold/30">
-                  <Award className="w-4 h-4 text-gold" />
-                </div>
-                <div className="text-left">
-                  <span className="block text-[11px] font-bold text-chocolate uppercase tracking-wider">
-                    NABH &amp; IDA Standards
-                  </span>
-                  <span className="block text-[10px] text-dark-muted">
-                    Highest Hygiene Protocol
-                  </span>
                 </div>
               </div>
 

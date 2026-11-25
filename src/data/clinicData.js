@@ -17,8 +17,7 @@ export const clinicInfo = {
   stats: [
     { value: "15+", label: "Years of Excellence", desc: "Dedicated clinical mastery" },
     { value: "2,000+", label: "Happy Smiles", desc: "Patients across Navi Mumbai" },
-    { value: "500+", label: "Pediatric Cases", desc: "Gentle child dentistry" },
-    { value: "100%", label: "Ethical & Gentle Care", desc: "Transparent treatments" }
+    { value: "500+", label: "Pediatric Cases", desc: "Gentle child dentistry" }
   ]
 };
 

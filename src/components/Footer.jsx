@@ -174,19 +174,33 @@ export default function Footer({ onBookClick }) {
         </div>
 
         {/* Bottom Sub-Footer Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-inter text-ivory/60">
-          <p>© {new Date().getFullYear()} Aesthetic Dental Clinic · All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            <span>Pediatric &amp; Family Dentistry in Kalamboli</span>
-            <button
-              onClick={scrollToTop}
-              className="p-2 rounded-full bg-white/10 hover:bg-gold hover:text-chocolate text-pure transition-colors flex items-center gap-1"
-              aria-label="Back to top"
-            >
-              <ArrowUp className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline text-[11px] font-medium">Top</span>
-            </button>
+        <div className="pt-8 relative flex flex-col items-center justify-center text-center gap-3 text-xs font-inter text-ivory/70">
+          <p className="text-ivory/80">© 2026 Aesthetic Dental Clinic · All rights reserved.</p>
+
+          {/* MasterMind Web Developers with Logo */}
+          <div className="flex items-center justify-center gap-2">
+            <span className="text-[11px] text-ivory/60">Crafted by</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-gold/30 hover:border-gold/60 transition-all shadow-sm">
+              <img
+                src="/images/mastermind-logo.svg"
+                alt="MasterMind Web Developers Logo"
+                className="w-4 h-4 object-contain"
+              />
+              <span className="font-semibold text-gold tracking-wide text-xs">
+                MasterMind Web Developers
+              </span>
+            </div>
           </div>
+
+          {/* Back to top button */}
+          <button
+            onClick={scrollToTop}
+            className="sm:absolute sm:right-0 sm:bottom-0 p-2 rounded-full bg-white/10 hover:bg-gold hover:text-chocolate text-pure transition-colors flex items-center gap-1 mt-2 sm:mt-0"
+            aria-label="Back to top"
+          >
+            <ArrowUp className="w-3.5 h-3.5" />
+            <span className="text-[11px] font-medium">Top</span>
+          </button>
         </div>
 
       </div>

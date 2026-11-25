@@ -61,14 +61,6 @@ export default function About({ onExploreClick }) {
                 </div>
               </div>
             </div>
-
-            {/* Experience Floating Badge */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-chocolate text-ivory p-5 rounded-2xl shadow-2xl border-2 border-gold text-center z-20 min-w-[180px]">
-              <span className="block font-playfair text-3xl font-bold text-gold">15+</span>
-              <span className="text-xs font-inter uppercase tracking-wider text-ivory/90">
-                Years of Dedicated Practice
-              </span>
-            </div>
           </div>
 
           {/* Right Column: Narrative from original website */}
