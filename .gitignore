@@ -1,0 +1,58 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Production build
+dist/
+build/
+
+# Vite cache
+.vite/
+
+# Environment variables — NEVER commit these
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Editor directories and files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Scratch / analysis scripts (not part of the site)
+analyze.js
+download_assets.js
+extract_more.js
+extract_sections.js
+inspect_faq_equip.js
+inspect_gallery_and_terms.js
+parse_full.js
+print_gallery_html.js
+retry_downloads.cjs
+image_map.json
+test.txt
+about.html
+contact.html
+gallery.html
+gallery_section.html
+home.html
+testimonials.html
