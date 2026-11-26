@@ -21,6 +21,29 @@ export const clinicInfo = {
   ]
 };
 
+export const socialLinks = [
+  {
+    name: "Instagram",
+    url: "https://www.instagram.com/aesthetic.dental.cliniic/",
+    handle: "@aesthetic.dental.cliniic"
+  },
+  {
+    name: "YouTube",
+    url: "https://www.youtube.com/@aesthetic.dental.cliniic",
+    handle: "@aesthetic.dental.cliniic"
+  },
+  {
+    name: "Threads",
+    url: "https://www.threads.com/@aesthetic.dental.cliniic",
+    handle: "@aesthetic.dental.cliniic"
+  },
+  {
+    name: "Pinterest",
+    url: "https://in.pinterest.com/aestheticdentalcliniic/",
+    handle: "aestheticdentalcliniic"
+  }
+];
+
 export const verifiedProfiles = [
   { name: "Practo", logo: "/images/practo.13e467a7.png", url: "https://www.practo.com/navi-mumbai/doctor/sunita-taware-dentist" },
   { name: "ClinicSpot", logo: "/images/clinicspot.61b8062c.png", url: "https://www.clinicspots.com/doctor/dr-sunita-taware" },

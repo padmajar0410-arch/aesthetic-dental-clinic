@@ -40,11 +40,15 @@ lerna-debug.log*
 
 # Scratch / analysis scripts (not part of the site)
 analyze.js
+clean_dots.cjs
 download_assets.js
 extract_more.js
 extract_sections.js
+find_red_e.cjs
 inspect_faq_equip.js
 inspect_gallery_and_terms.js
+inspect_pixels.cjs
+inspect_testi_layout.cjs
 parse_full.js
 print_gallery_html.js
 retry_downloads.cjs

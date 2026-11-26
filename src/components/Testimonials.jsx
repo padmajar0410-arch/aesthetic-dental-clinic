@@ -1,22 +1,13 @@
-import React, { useState } from 'react';
-import { Star, Quote, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
-import { testimonialsData } from '../data/clinicData';
+import React from 'react';
+import { Star, Quote, Sparkles, ExternalLink, CheckCircle2 } from 'lucide-react';
+import { testimonialsData, clinicInfo } from '../data/clinicData';
 
 export default function Testimonials() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  const handlePrev = () => {
-    setCurrentIndex((prev) => (prev === 0 ? testimonialsData.length - 1 : prev - 1));
-  };
-
-  const handleNext = () => {
-    setCurrentIndex((prev) => (prev === testimonialsData.length - 1 ? 0 : prev + 1));
-  };
-
   return (
     <section id="testimonials" className="py-20 lg:py-28 bg-ivory relative overflow-hidden">
       {/* Decorative Gold ambient light */}
       <div className="absolute top-1/2 left-0 w-80 h-80 bg-gold/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-80 h-80 bg-gold/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
@@ -38,73 +29,122 @@ export default function Testimonials() {
           </p>
         </div>
 
-        {/* Testimonials Desktop Grid & Carousel */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {testimonialsData.map((item, idx) => (
-            <div
-              key={idx}
-              className="bg-pure rounded-3xl p-8 border border-stone-200/80 hover:border-gold/50 shadow-card hover:shadow-luxury-hover transition-all duration-300 flex flex-col justify-between relative group"
-            >
-              {/* Subtle Quote Symbol */}
-              <div className="absolute top-6 right-6 text-gold/20 group-hover:text-gold/40 transition-colors">
-                <Quote className="w-10 h-10" />
+        {/* Testimonials Layout: Google Reviews Card on the Left + Testimonial Cards on the Right */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          {/* Left Side: Dedicated Google Reviews Card */}
+          <div className="lg:col-span-4 sticky top-28 space-y-6">
+            <div className="bg-pure rounded-3xl p-8 border border-gold/40 shadow-luxury hover:shadow-luxury-hover transition-all duration-300 text-center relative overflow-hidden">
+              {/* Gold Top Accent Line */}
+              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-gold/30 via-gold to-gold/30" />
+
+              {/* Verified Pill */}
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ivory text-gold text-[11px] font-bold uppercase tracking-wider border border-gold/30 mb-4">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                <span>Verified Patient Reviews</span>
               </div>
 
-              <div>
-                {/* 5 Golden Stars */}
-                <div className="flex items-center gap-1 mb-4 text-gold">
-                  {[...Array(item.rating)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-gold text-gold" />
-                  ))}
+              {/* Google Reviews Logo & Ratings - Seamless, No Box Border */}
+              <div className="mb-4 flex flex-col items-center justify-center">
+                <img
+                  src="/images/google-reviews.png"
+                  alt="Google Reviews"
+                  className="w-full max-w-[200px] h-auto object-contain mx-auto"
+                />
+                
+                {/* Real Reviews Count */}
+                <div className="mt-2.5 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ivory/80 border border-stone-200/60 text-xs font-inter">
+                  <span className="font-bold text-chocolate">5.0 Star Rating</span>
+                  <span className="text-stone-300">•</span>
+                  <span className="font-semibold text-dark-muted">206+ Google Reviews</span>
                 </div>
+              </div>
 
-                {/* Patient Quote */}
-                <p className="font-inter text-sm sm:text-base text-dark-text/90 italic leading-relaxed mb-6">
-                  “{item.text}”
+              <div className="mb-6 mt-3">
+                <p className="text-xs text-dark-muted font-inter leading-relaxed">
+                  Trusted by families across Kalamboli &amp; Navi Mumbai for gentle, honest, and high-quality dental care.
                 </p>
               </div>
 
-              {/* Patient Profile */}
-              <div className="pt-4 border-t border-stone-100 flex items-center gap-3">
-                <img
-                  src={item.avatar}
-                  alt={item.name}
-                  className="w-12 h-12 rounded-full object-cover border-2 border-gold/30 shadow-sm"
-                />
-                <div>
-                  <h4 className="font-playfair font-bold text-base text-chocolate leading-tight">
-                    {item.name}
-                  </h4>
-                  <p className="text-xs text-gold font-medium mt-0.5">
-                    {item.treatment}
-                  </p>
+              {/* Highlights List */}
+              <div className="space-y-2.5 text-left pt-4 border-t border-stone-100 text-xs font-inter text-dark-text/90">
+                <div className="flex items-center gap-2">
+                  <Star className="w-3.5 h-3.5 fill-gold text-gold shrink-0" />
+                  <span>Gentle, pain-free dental procedures</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Star className="w-3.5 h-3.5 fill-gold text-gold shrink-0" />
+                  <span>Ethical advice with zero unnecessary treatments</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Star className="w-3.5 h-3.5 fill-gold text-gold shrink-0" />
+                  <span>Specialized pediatric &amp; family care</span>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
 
-        {/* Rating summary banner */}
-        <div className="mt-14 max-w-xl mx-auto p-6 rounded-2xl bg-pure border border-gold/30 shadow-sm text-center flex items-center justify-center gap-6">
-          <div className="text-left">
-            <div className="flex items-center gap-1 text-gold mb-1">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-5 h-5 fill-gold text-gold" />
+              {/* Direct Link to Google Reviews */}
+              <div className="mt-6 pt-5 border-t border-stone-100">
+                <a
+                  href={clinicInfo.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-chocolate text-pure font-semibold text-xs tracking-wider uppercase hover:bg-coffee transition-all duration-300 shadow-md border border-gold/40 group"
+                >
+                  <span>Read All 206+ Reviews on Google</span>
+                  <ExternalLink className="w-3.5 h-3.5 text-gold group-hover:translate-x-0.5 transition-transform" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Side: Patient Testimonial Cards */}
+          <div className="lg:col-span-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {testimonialsData.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="bg-pure rounded-3xl p-7 border border-stone-200/80 hover:border-gold/50 shadow-card hover:shadow-luxury-hover transition-all duration-300 flex flex-col justify-between relative group"
+                >
+                  {/* Subtle Quote Symbol */}
+                  <div className="absolute top-6 right-6 text-gold/20 group-hover:text-gold/40 transition-colors">
+                    <Quote className="w-9 h-9" />
+                  </div>
+
+                  <div>
+                    {/* 5 Golden Stars */}
+                    <div className="flex items-center gap-1 mb-3.5 text-gold">
+                      {[...Array(item.rating)].map((_, i) => (
+                        <Star key={i} className="w-4 h-4 fill-gold text-gold" />
+                      ))}
+                    </div>
+
+                    {/* Patient Quote */}
+                    <p className="font-inter text-sm text-dark-text/90 italic leading-relaxed mb-6">
+                      “{item.text}”
+                    </p>
+                  </div>
+
+                  {/* Patient Profile */}
+                  <div className="pt-4 border-t border-stone-100 flex items-center gap-3">
+                    <img
+                      src={item.avatar}
+                      alt={item.name}
+                      className="w-12 h-12 rounded-full object-cover border-2 border-gold/30 shadow-sm"
+                    />
+                    <div>
+                      <h4 className="font-playfair font-bold text-base text-chocolate leading-tight">
+                        {item.name}
+                      </h4>
+                      <p className="text-xs text-gold font-medium mt-0.5">
+                        {item.treatment}
+                      </p>
+                    </div>
+                  </div>
+                </div>
               ))}
             </div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-chocolate">
-              5.0 Star Verified Patient Rating
-            </span>
           </div>
-          <div className="h-10 w-[1px] bg-stone-200" />
-          <div className="text-left">
-            <span className="block font-playfair font-bold text-xl text-chocolate">
-              2,000+
-            </span>
-            <span className="text-xs text-dark-muted">
-              Treated Smiles in Kalamboli
-            </span>
-          </div>
+
         </div>
 
       </div>
