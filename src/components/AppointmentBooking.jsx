@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Calendar, Clock, User, Phone, Mail, FileText, CheckCircle2, AlertCircle, Sparkles, Send, Check } from 'lucide-react';
 import { clinicInfo, treatmentsData } from '../data/clinicData';
 
-export default function AppointmentBooking({ preselectedTreatment }) {
+export default function AppointmentBooking({ preselectedTreatment, onSuccess }) {
   const [formData, setFormData] = useState({
     fullName: '',
     phone: '',
@@ -17,6 +17,7 @@ export default function AppointmentBooking({ preselectedTreatment }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [bookingRef, setBookingRef] = useState('');
+  const [submitError, setSubmitError] = useState('');
 
   // Update treatment if passed from a card
   useEffect(() => {
@@ -49,7 +50,7 @@ export default function AppointmentBooking({ preselectedTreatment }) {
     return errs;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const errs = validate();
     if (Object.keys(errs).length > 0) {
@@ -58,17 +59,48 @@ export default function AppointmentBooking({ preselectedTreatment }) {
     }
 
     setIsSubmitting(true);
+    setSubmitError('');
 
-    // Simulate API submission to backend / reception notification
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Failed to submit appointment request.');
+      }
+
+      const generatedRef = result.bookingRef || `ADC-${Math.floor(100000 + Math.random() * 900000)}`;
+      const confirmedData = {
+        ...formData,
+        bookingRef: generatedRef
+      };
+
+      setBookingRef(generatedRef);
       setIsSuccess(true);
-      setBookingRef(`ADC-${Math.floor(100000 + Math.random() * 900000)}`);
-    }, 1200);
+      setIsSubmitting(false);
+
+      if (onSuccess) {
+        onSuccess(confirmedData);
+      }
+    } catch (err) {
+      console.error('Error submitting appointment form:', err);
+      setIsSubmitting(false);
+      setSubmitError(
+        err.message || 'Unable to connect to the server right now. Please call us directly at +91 74985 57098 to book immediately.'
+      );
+    }
   };
 
   const handleReset = () => {
     setIsSuccess(false);
+    setSubmitError('');
     setFormData({
       fullName: '',
       phone: '',
@@ -429,6 +461,16 @@ export default function AppointmentBooking({ preselectedTreatment }) {
                       className="w-full px-4 py-2.5 rounded-xl border border-stone-200 bg-ivory text-dark-text placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-gold/50 transition-all resize-none"
                     />
                   </div>
+
+                  {/* Error Notification Alert */}
+                  {submitError && (
+                    <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2.5">
+                      <AlertCircle className="w-4 h-4 shrink-0 text-red-500 mt-0.5" />
+                      <div className="leading-relaxed">
+                        <strong>Submission Issue:</strong> {submitError}
+                      </div>
+                    </div>
+                  )}
 
                   {/* Submit Button & Direct Call Notice */}
                   <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">

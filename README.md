@@ -83,6 +83,38 @@ A complete luxury redesign of the **Aesthetic Dental Clinic** website. Built wit
 - **Styling:** Tailwind CSS + PostCSS
 - **Icons:** Lucide React + Custom SVGs
 - **Motion:** Framer Motion
+- **Backend / Mailer:** Node.js + Express + Nodemailer
+
+---
+
+## 📧 Contact Form & Nodemailer Email Configuration
+
+The appointment booking form sends automated email notifications using **Nodemailer**:
+1. **Clinic Reception Notification:** Sends a branded HTML notification containing patient details, chosen date/time slot, treatment, and symptoms.
+2. **Patient Confirmation Email:** If the patient enters an email address, an acknowledgement email with clinic directions and consultation hours is automatically delivered.
+3. **Dedicated Thank You Page:** Seamless redirection to `/thank-you` upon successful form submission with the unique Booking Reference ID, submitted summary, and direct phone/WhatsApp contact actions.
+
+### Email Configuration (`.env`)
+
+Copy `.env.example` to `.env`:
+
+```bash
+cp .env.example .env
+```
+
+Set your SMTP credentials:
+
+```env
+PORT=5000
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=aestheticdentalclinic2016@gmail.com
+SMTP_PASS=your-gmail-app-password
+CONTACT_RECEIVER_EMAIL=aestheticdentalclinic2016@gmail.com
+```
+
+> **Note:** If no credentials are set in `.env`, Nodemailer runs with development fallback mode, outputting submission logs and returning mock responses so local testing works seamlessly out of the box.
 
 ---
 
@@ -105,21 +137,25 @@ cd aesthetic-dental-clinic
 # Install dependencies
 npm install
 
-# Start development server
+# Start development server (Frontend + Vite API Middleware)
 npm run dev
 ```
 
-The application will run locally at `http://localhost:3000/`.
+The application will run locally at `http://localhost:3000/`. Form submissions to `/api/contact` will be processed directly by Vite's development API middleware.
 
-### Production Build
+### Production Standalone Server
+
+To run the complete production server (Express serving API + static assets):
 
 ```bash
-# Build for production
+# Build frontend
 npm run build
 
-# Preview production build
-npm run preview
+# Start production server
+npm start
 ```
+
+Runs on `http://localhost:5000/` with both the API and client-side SPA routing (`/` and `/thank-you`).
 
 ---
 
