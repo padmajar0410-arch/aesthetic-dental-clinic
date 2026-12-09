@@ -1,12 +1,13 @@
 import React from 'react';
-import { Award, ShieldCheck, Heart, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Sparkles, CheckCircle2 } from 'lucide-react';
+import { clinicDirectories } from '../data/clinicData';
 
 export default function About({ onExploreClick }) {
   return (
     <section id="about" className="py-16 lg:py-24 bg-ivory relative overflow-hidden">
       {/* Decorative Gold Filigree Element */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
           <span className="text-xs font-semibold uppercase tracking-widest text-gold">
@@ -23,7 +24,7 @@ export default function About({ onExploreClick }) {
 
         {/* Content Layout: 2 Columns */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
+
           {/* Left Column: Clinic Original Photos Grid */}
           <div className="lg:col-span-6 relative">
             <div className="grid grid-cols-2 gap-4">
@@ -68,7 +69,7 @@ export default function About({ onExploreClick }) {
               <h3 className="font-playfair text-2xl sm:text-3xl font-bold text-chocolate leading-snug">
                 From First Tooth to Forever Smiles
               </h3>
-              
+
               <p className="font-inter text-base text-dark-muted leading-relaxed">
                 Welcome to <strong>Aesthetic Dental Clinic, Kalamboli</strong> – a trusted destination for advanced and compassionate dental care led by <strong>Dr. Sunita Taware</strong>.
               </p>
@@ -99,16 +100,46 @@ export default function About({ onExploreClick }) {
               ))}
             </div>
 
-            {/* Explore Button */}
-            <div className="pt-4 border-t border-stone-200">
-              <a
-                href="#treatments"
-                onClick={onExploreClick}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-chocolate text-pure font-medium text-sm hover:bg-coffee transition-colors shadow-luxury border border-gold/40"
-              >
-                <span>Explore Full Range of Treatments</span>
-                <Sparkles className="w-4 h-4 text-gold" />
-              </a>
+            {/* Healthcare Directory Logos & Explore Button */}
+            <div className="pt-4 border-t border-stone-200 space-y-5">
+              <div>
+                <span className="block text-xs font-semibold uppercase tracking-widest text-chocolate/80 mb-3">
+                  Find Us On
+                </span>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+                  {clinicDirectories.map((dir) => (
+                    <a
+                      key={dir.name}
+                      href={dir.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Find Aesthetic Dental Clinic on ${dir.name}`}
+                      title={`Aesthetic Dental Clinic on ${dir.name}`}
+                      className="group flex flex-col items-center justify-center gap-1.5 px-2 py-2.5 rounded-xl bg-pure/80 hover:bg-pure border border-stone-200/80 hover:border-gold/50 transition-all duration-200"
+                    >
+                      <img
+                        src={dir.logo}
+                        alt={`${dir.name} logo`}
+                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-md object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
+                      />
+                      <span className="font-inter text-[11px] font-medium text-dark-muted group-hover:text-chocolate transition-colors text-center leading-none">
+                        {dir.name}
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <a
+                  href="#treatments"
+                  onClick={onExploreClick}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-chocolate text-pure font-medium text-sm hover:bg-coffee transition-colors shadow-luxury border border-gold/40"
+                >
+                  <span>Explore Full Range of Treatments</span>
+                  <Sparkles className="w-4 h-4 text-gold" />
+                </a>
+              </div>
             </div>
 
           </div>

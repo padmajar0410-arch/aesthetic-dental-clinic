@@ -56,16 +56,13 @@ export default function Treatments({ onSelectTreatmentForBooking }) {
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-14 text-center">
-          <p className="text-sm text-dark-muted font-inter mb-3">
-            Not sure which treatment is right for your smile?
-          </p>
+        <div className="mt-8 sm:mt-10">
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-chocolate text-pure font-semibold text-xs tracking-wider uppercase border border-gold/40 hover:bg-coffee transition-all shadow-luxury hover:scale-105"
+            className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-chocolate text-pure font-semibold text-xs sm:text-sm tracking-wider uppercase border border-gold/40 hover:bg-coffee transition-all duration-300 shadow-luxury hover:shadow-luxury-hover text-center"
           >
             <span>Request A Personalized Consultation</span>
-            <ArrowRight className="w-3.5 h-3.5 text-gold" />
+            <ArrowRight className="w-4 h-4 text-gold shrink-0" />
           </a>
         </div>
 

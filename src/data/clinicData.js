@@ -44,6 +44,29 @@ export const socialLinks = [
   }
 ];
 
+export const clinicDirectories = [
+  {
+    name: "Practo",
+    logo: "/images/practo.13e467a7.png",
+    url: "https://www.practo.com/navi-mumbai/clinic/aesthetic-dental-clinic-4-kalamboli"
+  },
+  {
+    name: "ClinicSpots",
+    logo: "/images/clinicspot.61b8062c.png",
+    url: "https://www.clinicspots.com/clinic/aesthetic-dental-clinic-1"
+  },
+  {
+    name: "Drlogy",
+    logo: "/images/drlogy.4c0cf587.jpeg",
+    url: "https://www.drlogy.com/navi-mumbai/clinic/aesthetic-dental-clinic"
+  },
+  {
+    name: "DocIndia",
+    logo: "/images/docindia.a3c4a895.png",
+    url: "https://www.docindia.org/clinics/mh/navi-mumbai/aesthetic-dental-clinic"
+  }
+];
+
 export const verifiedProfiles = [
   { name: "Practo", logo: "/images/practo.13e467a7.png", url: "https://www.practo.com/navi-mumbai/doctor/sunita-taware-dentist" },
   { name: "ClinicSpot", logo: "/images/clinicspot.61b8062c.png", url: "https://www.clinicspots.com/doctor/dr-sunita-taware" },
@@ -168,33 +191,6 @@ export const treatmentsData = [
     fullDesc: "An all-inclusive restorative treatment plan addressing severely worn, broken, or missing teeth across both arches. Re-establishes healthy jaw bite alignment, eliminates facial collapse, and restores complete oral vitality.",
     icon: "/images/changes15095133.94bcc2c9.png",
     benefits: ["Full functional bite restoration", "Relieves jaw & muscle strain", "Holistic aesthetic makeover", "Engineered for longevity"]
-  }
-];
-
-export const whyChoosePoints = [
-  {
-    title: "15+ Years Clinical Leadership",
-    desc: "Led by Dr. Sunita Taware (BDS, MDS OMDR, Fellowship in Pediatric Dentistry) with over a decade and a half of verified excellence in Kalamboli, Navi Mumbai."
-  },
-  {
-    title: "Specialist Pediatric & Family Care",
-    desc: "From toddlers getting their first dental check-up to seniors needing full mouth restorations, every age group receives tailored, patient-first attention."
-  },
-  {
-    title: "Painless & Single-Sitting Procedures",
-    desc: "Advanced computerized apex locators and gentle rotary technology make root canals and extractions remarkably comfortable and swift."
-  },
-  {
-    title: "State-of-the-Art Clinical Equipment",
-    desc: "Equipped with intraoral 3D dental scanners, low-radiation digital RVG X-rays, high-magnification optical loupes, and precision soft-tissue lasers."
-  },
-  {
-    title: "Ethical & Transparent Advice",
-    desc: "Zero unnecessary treatments. We walk you through every diagnosis with clarity, honesty, and fair treatment estimates."
-  },
-  {
-    title: "Hospital-Grade Sterilization",
-    desc: "Rigid multi-stage autoclave sterilization and disposable instruments ensure 100% infection-free safety for your entire family."
   }
 ];
 

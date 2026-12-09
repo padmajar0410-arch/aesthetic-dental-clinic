@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Cpu, ShieldCheck, Sparkles, Eye, CheckCircle2 } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { clinicFacilities, clinicEnvironmentPhotos } from '../data/clinicData';
 
 export default function ClinicFacilities() {
@@ -57,36 +57,29 @@ export default function ClinicFacilities() {
             {clinicFacilities.map((item, idx) => (
               <div
                 key={idx}
-                className="group bg-ivory/70 rounded-3xl p-6 border border-stone-200 hover:border-gold/50 shadow-sm hover:shadow-luxury-hover transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                className="group bg-ivory/70 rounded-3xl p-5 sm:p-6 border border-stone-200 hover:border-gold/50 shadow-sm hover:shadow-luxury-hover transition-all duration-300 flex flex-col h-full overflow-hidden"
               >
-                <div>
-                  {/* Photo Container */}
-                  <div className="relative rounded-2xl overflow-hidden bg-pure aspect-video mb-5 border border-stone-100 shadow-sm">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-pure/90 backdrop-blur-sm text-[10px] font-bold text-chocolate border border-gold/30">
-                      {item.tag}
-                    </div>
+                {/* Photo Container */}
+                <div className="relative rounded-2xl overflow-hidden bg-pure aspect-video mb-4 border border-stone-100 shadow-sm shrink-0">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-pure/90 backdrop-blur-sm text-[10px] font-bold text-chocolate border border-gold/30">
+                    {item.tag}
                   </div>
-
-                  {/* Title */}
-                  <h3 className="font-playfair text-xl font-bold text-chocolate mb-2 group-hover:text-gold transition-colors">
-                    {item.title}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="font-inter text-xs sm:text-sm text-dark-muted leading-relaxed">
-                    {item.desc}
-                  </p>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-stone-200/60 flex items-center gap-2 text-xs text-gold font-medium">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>Clinical Grade Certified</span>
-                </div>
+                {/* Title */}
+                <h3 className="font-playfair text-xl font-bold text-chocolate mb-2 group-hover:text-gold transition-colors">
+                  {item.title}
+                </h3>
+
+                {/* Description */}
+                <p className="font-inter text-xs sm:text-sm text-dark-muted leading-relaxed flex-1">
+                  {item.desc}
+                </p>
               </div>
             ))}
           </div>

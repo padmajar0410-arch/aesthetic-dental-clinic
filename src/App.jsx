@@ -3,7 +3,6 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
 import Treatments from './components/Treatments';
-import WhyChooseUs from './components/WhyChooseUs';
 import Doctors from './components/Doctors';
 import Gallery from './components/Gallery';
 import ImageLightbox from './components/ImageLightbox';
@@ -174,9 +173,6 @@ export default function App() {
 
         {/* Treatments Section */}
         <Treatments onSelectTreatmentForBooking={(title) => scrollToBooking(title)} />
-
-        {/* Why Choose Us */}
-        <WhyChooseUs onBookClick={() => scrollToBooking()} />
 
         {/* Doctors & Team */}
         <Doctors onBookClick={() => scrollToBooking()} />
